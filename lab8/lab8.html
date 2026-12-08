@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финансовый калькулятор</title>
+    <style>
+        /* Общие стили */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f0f8ff, #d3e0ea);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .header-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-info h2 {
+            margin: 5px 0;
+            color: #333;
+        }
+
+        .header-info p {
+            font-size: 18px;
+            color: #555;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #3c3c3c;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border: 2px solid #f0f0f0;
+            background: linear-gradient(135deg, #fdfbfb, #ebebeb);
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        input[type="number"], input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus, input[type="text"]:focus, select:focus {
+            border-color: #007BFF;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.6);
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 18px;
+            color: #fff;
+            background: linear-gradient(45deg, #f39c12, #e74c3c);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #e74c3c, #f39c12);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        button:active {
+            transform: scale(1.02);
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            color: #27ae60;
+        }
+
+        .result span {
+            color: #e74c3c;
+            font-weight: normal;
+        }
+
+        canvas {
+            margin-top: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Анимация загрузки */
+        .loading {
+            text-align: center;
+            margin-top: 20px;
+            color: #f39c12;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-info">
+        <p>Андреева Софья</p>
+        <p>Студенческий билет: 1132236131</p>
+        <h3>Задание 1</h3>
+        <p>Разработать финансовый калькулятор, вычисляющий сумму дохода клиента банка при внесении денег на вклад (сложный процент).</p>
+    
+       
+       
+    </div>
+
+    <h1>Финансовый калькулятор</h1>
+
+    <div class="container">
+        <label for="initialAmount">Начальная сумма (в рублях):</label>
+        <input type="number" id="initialAmount" placeholder="Введите начальную сумму" required>
+
+        <label for="interestRate">Процентная ставка (% в год):</label>
+        <input type="number" id="interestRate" placeholder="Введите процентную ставку" required>
+
+        <label for="depositPeriod">Срок вклада:</label>
+        <select id="depositPeriod">
+            <option value="1">Годы</option>
+            <option value="12">Месяцы</option>
+        </select>
+
+        <label for="yearsOrMonths">Срок (в годах или месяцах):</label>
+        <input type="number" id="yearsOrMonths" placeholder="Введите срок" required>
+
+        <button onclick="calculateIncome()">Вычислить</button>
+
+        <div class="result" id="result">
+            <!-- Результат будет отображаться здесь -->
+        </div>
+
+        <div class="loading" id="loading" style="display:none;">
+            Расчет в процессе...
+        </div>
+
+        <canvas id="growthChart"></canvas>
+    </div>
+
+    <!-- Подключение библиотеки Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Функция для вычисления суммы по формуле сложных процентов
+        function calculateIncome() {
+            const initialAmount = parseFloat(document.getElementById("initialAmount").value);
+            const interestRate = parseFloat(document.getElementById("interestRate").value) / 100;
+            const depositPeriod = parseInt(document.getElementById("depositPeriod").value);
+            const yearsOrMonths = parseInt(document.getElementById("yearsOrMonths").value);
+
+            // Показать индикатор загрузки
+            document.getElementById('loading').style.display = 'block';
+
+            // Рассчитываем количество лет
+            const years = depositPeriod === 1 ? yearsOrMonths : yearsOrMonths / 12;
+
+            // Пожалуста, проверяем корректность введенных данных
+            if (isNaN(initialAmount) || isNaN(interestRate) || isNaN(yearsOrMonths)) {
+                alert("Пожалуйста, заполните все поля корректно.");
+                document.getElementById('loading').style.display = 'none';
+                return;
+            }
+
+            // Формула сложных процентов: A = P * (1 + r/n)^(nt)
+            const finalAmount = initialAmount * Math.pow((1 + interestRate), years);
+
+            // Доход клиента (разница между итоговой суммой и начальной)
+            const income = finalAmount - initialAmount;
+
+            // Вывод результата
+            document.getElementById("result").innerHTML = `
+                Итоговая сумма на вкладе: <span>${finalAmount.toFixed(2)} руб.</span><br>
+                Доход клиента: <span>${income.toFixed(2)} руб.</span>
+            `;
+
+            // Построение графика
+            drawChart(initialAmount, interestRate, years);
+
+            // Скрыть индикатор загрузки
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        // Функция для рисования графика
+        function drawChart(initialAmount, interestRate, years) {
+            const months = years * 12; // Количество месяцев
+            const labels = [];
+            const data = [];
+
+            // Рассчитываем рост суммы вклада по месяцам
+            for (let month = 1; month <= months; month++) {
+                const monthRate = interestRate / 12; // Месячная ставка
+                const amount = initialAmount * Math.pow((1 + monthRate), month); // Сумма по сложным процентам
+                labels.push(month);
+                data.push(amount);
+            }
+
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Сумма вклада (руб.)',
+                        data: data,
+                        borderColor: 'rgba(52, 152, 219, 1)',
+                        backgroundColor: 'rgba(52, 152, 219, 0.3)',
+                        borderWidth: 3,
+                        pointRadius: 3,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Месяцы'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Сумма (руб.)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return value.toFixed(0);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
+

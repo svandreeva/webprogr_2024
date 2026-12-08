@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 7</title>
+    <style>
+        .border {
+            border: 2px solid black;
+            margin: 20px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Упражнение 1 -->
+    <div class="border">
+        <h2>Задание 1</h2>
+        <p>Создать объект с ключами 'Минск', 'Москва', 'Киев' и т.д. с элементами 'Беларусь', 'Россия', 'Украина' и т.д. Вывести на экран сначала все ключи объекта, затем все значения, и наконец, с помощью цикла for-in вывести строки такого формата: 'Минск – это Беларусь'.</p>
+        <button onclick="task1()">Задание 1</button>
+        <div id="output1"></div>
+    </div>
+
+    <div class="border">
+        <h2>Задание 2</h2>
+        <p>Создать ассоциативный массив (объект) заработных плат obj, используя упрощенный синтаксис. Вывести на экран зарплату Петрова и Иванова, если таковые имеются.</p>
+        <button onclick="task2()">Задание 2</button>
+        <div id="output2"></div>
+    </div>
+
+    <!-- Упражнение 2 -->
+    <div class="border">
+        <h2>Задание 1</h2>
+        <p> Создать кнопку с надписью «press» . По щелчку на кнопке вывести диалоговое окно с сообщением «Ура!». </p>
+        <button onclick="task3()">Press</button>
+    </div>
+
+    <div class="border">
+        <h2>Задание 2</h2>
+        <p>Создать кнопку с надписью «я – кнопка». При каждом щелчке на кнопке меняется цвет ее фона. Цвета задаются массивом.</p>
+        <button id="colorButton" onclick="task4()">Я – кнопка</button>
+        
+    </div>
+
+    <script>
+        // Упражнение 1 - Задание 1
+        function task1() {
+            const cities = {
+                'Минск': 'Беларусь',
+                'Москва': 'Россия',
+                'Киев': 'Украина'
+            };
+
+            let output1 = document.getElementById('output1');
+            output1.innerHTML = "<b>Все ключи объекта:</b><br>";
+
+            // Выводим ключи объекта
+            for (let city in cities) {
+                output1.innerHTML += city + "<br>";
+            }
+
+            output1.innerHTML += "<br><b>Все значения объекта:</b><br>";
+
+            // Выводим значения объекта
+            for (let city in cities) {
+                output1.innerHTML += cities[city] + "<br>";
+            }
+
+            output1.innerHTML += "<br><b>Ключи и значения:</b><br>";
+
+            // Выводим строки формата 'Минск – это Беларусь'
+            for (let city in cities) {
+                output1.innerHTML += `${city} – это ${cities[city]}<br>`;
+            }
+        }
+
+        // Упражнение 1 - Задание 2
+        function task2() {
+            const salaries = {
+                'Петров': 50000,
+                'Иванов': 60000,
+                'Сидоров': 45000
+            };
+
+            let output2 = document.getElementById('output2');
+            output2.innerHTML = "<b>Зарплаты:</b><br>";
+
+            // Выводим зарплату Петрова и Иванова
+            if ('Петров' in salaries) {
+                output2.innerHTML += `Зарплата Петрова: ${salaries['Петров']}<br>`;
+            }
+            if ('Иванов' in salaries) {
+                output2.innerHTML += `Зарплата Иванова: ${salaries['Иванов']}<br>`;
+            }
+        }
+
+        // Упражнение 2 - Задание 1
+
+        
+        function task3() {
+            alert("Ура!");
+        }
+
+        // Упражнение 2 - Задание 2
+        let colors = ['#FF5733', '#33FF57', '#3357FF', '#FF33A1', '#FF8C00','#FF9C00'];
+        let currentColorIndex = 0;
+
+        function task4() {
+            let button = document.getElementById('colorButton');
+            button.style.backgroundColor = colors[currentColorIndex];
+            currentColorIndex = (currentColorIndex + 1) % colors.length;  // Переход к следующему цвету
+        }
+    </script>
+
+</body>
+</html>

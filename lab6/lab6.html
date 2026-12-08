@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №6</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1, h3 {
+            color: #2a2a2a;
+        }
+
+        p {
+            color: #555;
+        }
+
+        button {
+            background-color: #4CAF50; /* Зеленый цвет */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 5px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049; /* Темно-зеленый при наведении */
+            transform: scale(1.05); /* Легкое увеличение кнопки */
+        }
+
+        button:active {
+            background-color: #3e8e41; /* Еще темнее при нажатии */
+            transform: scale(1);
+        }
+
+        #console {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            background-color: #ffffff;
+            border-radius: 5px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        hr {
+            border: 1px solid #ddd;
+            margin: 20px 0;
+        }
+
+        h4 {
+            color: #333;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Лабораторная работа № 6</h1>
+    <h3>Андреева С.В. НПИбд-01-23, 1132236131</h3>
+    <p>Так как мой студ.билет: 1132236131, в упражнении 1 я выполняла задание №1,№11; в упражнении 2 - №1,№11,№21 </p>    
+    
+    <h4>Упражнение 1</h4>
+    <p>Задание 1: С помощью цикла for сформировать строку '123456789' и записать ее в переменную str.</p>
+    <p>Задание 11: Преобразуйте первую букву строки в верхний регистр.</p>
+    
+    <!-- Задания 1 -->
+    <button onclick="task1()">Задание 1</button>
+    <button onclick="task2()">Задание 11</button>
+    
+    <hr>
+    
+    <h4>Упражнение 2</h4>
+    <p>Задание 1: Дана строка 'ahb acb aeb aeeb adcb axeb'. Написать регулярное выражение, которое найдет строки ahb, acb, aeb по шаблону: буква 'a', любой символ, буква 'b'.</p>
+    <p>Задание 11: Дана строка '23 2+3 2++3 2+++3 345 567'. Написать регулярное выражение, которое найдет строки 2+3, 2++3, 2+++3, не захватив остальные (+ может быть любое количество).</p>
+    <p>Задание 21: Написать регулярное выражение, которое найдет строки следующего вида: по краям стоят буквы 'a', а между ними – буква от a до g.</p>
+    
+    <!-- Задания 2 -->
+    <button onclick="task3()">Задание 1</button>
+    <button onclick="task4()">Задание 11</button>
+    <button onclick="task5()">Задание 21</button>
+
+    <div id="console"></div>
+
+    <script>
+        // Задание 1.
+        function task1() {
+            let str = '';
+            for (let i = 1; i <= 9; i++) {
+                str += i;
+            }
+            document.getElementById('console').innerHTML = `Строка, сформированная с помощью цикла for: ${str}`;
+        }
+
+        // Задание 2. 
+        function task2() {
+            let userInput = prompt("Введите строку:");
+            if (userInput) {
+                let modifiedString = userInput.charAt(0).toUpperCase() + userInput.slice(1);
+                document.getElementById('console').innerHTML = `Исходная строка: ${userInput} <br> Преобразованная строка: ${modifiedString}`;
+            }
+        }
+
+        // Задание 3. 
+        function task3() {
+            let str = 'ahb acb aeb aeeb adcb axeb';
+            let regex = /a.b/g;
+            let result = str.match(regex);
+            document.getElementById('console').innerHTML = `Исходная строка: ${str} <br> Результат: ${result}`;
+        }
+
+        // Задание 4. 
+        function task4() {
+            let str = '23 2+3 2++3 2+++3 345 567';
+            let regex = /2\++3/g;
+            let result = str.match(regex);
+            document.getElementById('console').innerHTML = `Исходная строка: ${str} <br> Результат: ${result}`;
+        }
+
+        // Задание 5. 
+        function task5() {
+            let userInput = prompt("Введите строки через пробел:");
+            if (userInput) {
+                let regex = /a[a-g]a/g;
+                let result = userInput.match(regex);
+                document.getElementById('console').innerHTML = `Исходная строка: ${userInput} <br> Результат: ${result ? result.join(", ") : "Нет совпадений"}`;
+            }
+        }
+    </script>
+</body>
+</html>
+

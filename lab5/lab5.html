@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Задания</title>
+    <style>
+        #console {
+            border: 1px solid #000;
+            padding: 10px;
+            height: 150px;
+            overflow-y: auto;
+            margin-top: 10px;
+            white-space: pre-wrap; /* Чтобы сохранить форматирование */
+        }
+    </style>
+    <script>
+        // Функция для вывода в блок
+        function logToConsole(message) {
+            const consoleDiv = document.getElementById('console');
+            consoleDiv.textContent += message + '\n';
+        }
+
+        // Функция для проверки, является ли число простым
+        function isPrime(n) {
+            if (n <= 1) return false;
+            for (let i = 2; i * i <= n; i++) {
+                if (n % i === 0) return false;
+            }
+            return true;
+        }
+
+        // Функция для проверки, можно ли число представить в виде квадрата или куба простого числа
+        function isSquareOrCubeOfPrime() {
+            const num = parseInt(prompt("Введите натуральное число:"));
+            if (num <= 0) {
+                logToConsole('Введите положительное число');
+                return;
+            }
+
+            // Проверка на квадрат простого числа
+            const sqrtNum = Math.sqrt(num);
+            if (Number.isInteger(sqrtNum) && isPrime(sqrtNum)) {
+                logToConsole(`Число ${num} является квадратом простого числа ${sqrtNum}`);
+                return;  // Если число является квадратом, завершить выполнение функции
+            }
+
+            // Проверка на куб простого числа
+            const cbrtNum = Math.cbrt(num);
+            if (Number.isInteger(cbrtNum) && isPrime(cbrtNum)) {
+                logToConsole(`Число ${num} является кубом простого числа ${cbrtNum}`);
+                return;  // Если число является кубом, завершить выполнение функции
+            }
+
+            // Если число не является ни квадратом, ни кубом простого числа
+            logToConsole(`Число ${num} не является квадратом или кубом простого числа`);
+        }
+
+        // Задание 1
+        function fillArray() {
+            const n = parseInt(prompt("Введите число n:"));
+            if (isNaN(n) || n <= 0) {
+                logToConsole('Введите корректное положительное число.');
+                return;
+            }
+
+            let arr = [];
+            for (let i = 1; i <= n; i++) {
+                arr.push(String(i).repeat(i)); // Заполнение массива
+            }
+            logToConsole(arr);
+        }
+
+        // Задание 11
+        function setLanguage() {
+            const lang = prompt("Введите язык (ru или en):");
+            let arr;
+            if (lang === 'ru') {
+                arr = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+            } else if (lang === 'en') {
+                arr = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            } else {
+                logToConsole('Некорректный ввод языка');
+                return;
+            }
+            logToConsole(arr);
+        }
+
+        // Задание 21
+        function sortNumbers() {
+            const input = prompt("Введите числа через запятую:");
+            const numbers = input.split(',').map(Number);
+            numbers.sort((a, b) => b - a);
+            logToConsole(numbers);
+        }
+
+        // Задание 31
+        function sortStrings() {
+            const input = prompt("Введите строки через запятую:");
+            const strings = input.split(',');
+            strings.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+            logToConsole(strings);
+        }
+
+        // Задание 1
+        function nextPrime() {
+            const num = parseInt(prompt("Введите простое число:"));
+            if (!isPrime(num)) {
+                logToConsole(0);
+                return;
+            }
+            let next = num + 1;
+            while (!isPrime(next)) {
+                next++;
+            }
+            logToConsole(next);
+        }
+    </script>
+</head>
+<body>
+
+<h1>Лабораторная работа № 5</h1>
+<h3>Андреева С.В. НПИбд-01-23, 1132236131</h3>
+<p>Так как мой студ.билет: 1132236131, в упражнении 1 я выполняла задание №1,№11,№21,№31; в упражнении 2 - №1,№11 </p>    
+
+<h3>Упражнение 1</h3>
+
+<button onclick="fillArray()">Задание 1</button>
+<button onclick="setLanguage()">Задание 11</button>
+<button onclick="sortNumbers()">Задание 21</button>
+<button onclick="sortStrings()">Задание 31</button>
+
+<h3>Упражнение 2</h3>
+
+<button onclick="nextPrime()">Задание 1</button>
+<button onclick="isSquareOrCubeOfPrime()">Задание 11</button> 
+
+<div id="console"></div>
+
+</body>
+</html>

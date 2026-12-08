@@ -1,0 +1,152 @@
+<!DOCTYPE html> 
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа № 4</title>
+    <style>
+        button {
+            display: block;
+            margin: 10px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Лабораторная работа № 4</h1>
+    <h3>Андреева С.В. НПИбд-01-23, 1132236131</h3>
+
+    <h3>Упражнение 1</h3> 
+    <button onclick="task1()">Задание 1</button>
+    <button onclick="task2()">Задание 2</button>
+    <button onclick="task3()">Задание 3</button>
+    <button onclick="task4()">Задание 4</button>
+    <button onclick="task5()">Задание 5</button>
+    <button onclick="task6()">Задание 6</button>
+    <button onclick="task7()">Задание 7</button>
+    <p>Абзацы для заданий 6, 7: </p>
+    <p id="ID1">Доброе утро</p>
+    <p id="ID2">Добрый день</p>
+    <p id="ID3">Добрый вечер</p>
+    <h3>Упражнение 2</h3> 
+    <p>Так как мой студ.билет: 1132236131, в упражнении 2 я выполняла задание №1,№11,№21 </p>
+    <p>Условие задания 1: В переменной min лежит число от 0 до 59. Определить,  в какую четверть часа попадает это число (в первую, вторую, третью или четвертую).</p> 
+    <p>Условие задания 11:Найти квадратный корень из 379. Результат округлить до целых, до десятых, до сотых. </p>
+    <p>Условие задания 21:Дан прямоугольник, длины сторон которого выражаются целыми числами. Найти количество квадратов (длины сторон каждого квадрата целые), на которые можно разрезать данный прямоугольник при условии, что при разрезании каждый раз отрезается квадрат наибольшей площади со стороной, общей стороне текущего прямоугольника. </p>
+    
+    <button onclick="quarterHour()">Задание 1</button>
+    <button onclick="task8()">Задание 11</button>
+    <button onclick="task9()">Задание 21</button>
+
+    <script>
+        // Задание 1
+        function task1() {
+            const result = window.confirm("Нажмите ОК для продолжения или Отмена для выхода.");
+            alert(result ? "Вы нажали ОК." : "Вы нажали Отмена.");
+        }
+
+        // Задание 2
+        function task2() {
+            const surname = prompt("Введите свою фамилию:");
+            alert(`Привет, ${surname}!`);
+        }
+
+        // Задание 3
+        function task3() {
+            const name = prompt("Введите ваше имя:");
+            const age = prompt("Введите ваш возраст:");
+            const mood = prompt("Какое у вас настроение?");
+            document.write(`Здравствуй, ${name}<br>Тебе ${age} лет<br>И у тебя введенное настроение: ${mood}!<br>Всё верно, не так ли?!`);
+        }
+
+        // Задание 4
+        function task4() {
+            var x = prompt("Введите значение x", "0");
+            var y = prompt("Введите значение y", "0.0");
+            var integerX = parseInt(x);
+            var floatY = parseFloat(y);
+            var result = integerX + floatY;
+            document.write(`Результат сложения: ${result}`);
+        }
+
+        // Задание 5
+        function task5() {
+            var firstName = prompt("Введите имя", "сюда");
+            var lastName = prompt("Введите фамилию");
+            var age = prompt("Введите возраст");
+            alert(`В следующем году вам будет ${parseInt(age) + 1} лет.`);
+        }
+
+        // Задание 6
+        function task6() {
+            const id = prompt("Введите ID абзаца (ID1, ID2, ID3):");
+            const text = document.getElementById(id).innerHTML;
+            alert(`Текст абзаца: ${text}`);
+        }
+
+        // Задание 7
+        function task7() {
+            const id = prompt("Введите ID абзаца (ID1, ID2, ID3):");
+            const newText = prompt("Введите новый текст:");
+            document.getElementById(id).innerHTML = newText;
+            alert(`Новый текст: ${newText}`);
+        }
+        
+        // Задание 1
+        function quarterHour() {
+            const min = parseInt(prompt("Введите число от 0 до 59:"));
+            let quarter;
+            if (min >= 0 && min < 15) {
+                quarter = "первая четверть";
+            } else if (min >= 15 && min < 30) {
+                quarter = "вторая четверть";
+            } else if (min >= 30 && min < 45) {
+                quarter = "третья четверть";
+            } else if (min >= 45 && min < 60) {
+                quarter = "четвертая четверть";
+            } else {
+                quarter = "некорректное значение";
+            }
+            alert(`Это ${quarter}.`);
+        }
+        
+        // Задание 11
+        function task8() {
+            const number = 379;
+            const sqrt = Math.sqrt(number);
+            alert(`Квадратный корень из ${number}:\n` +
+                  `Округленный до целых: ${Math.round(sqrt)}\n` +
+                  `До десятых: ${sqrt.toFixed(1)}\n` +
+                  `До сотых: ${sqrt.toFixed(2)}`);
+        }
+
+        // Задание 21
+        function task9() {
+            let width = prompt("Введите ширину прямоугольника:");
+            let height = prompt("Введите высоту прямоугольника:");
+            width = Math.abs(parseInt(width));
+            height = Math.abs(parseInt(height));
+
+            if (isNaN(width) || isNaN(height) || width <= 0 || height <= 0) {
+                alert("Введите корректные положительные целые числа.");
+                return;
+            }
+
+            let squaresCount = 0;
+
+            while (width > 0 && height > 0) {
+                if (width > height) {
+                    width -= height;
+                } else {
+                    height -= width;
+                }
+                squaresCount++;
+            }
+
+            alert(`Количество квадратов, на которые можно разрезать прямоугольник: ${squaresCount}`);
+        }
+    </script>
+</body>
+</html>
+

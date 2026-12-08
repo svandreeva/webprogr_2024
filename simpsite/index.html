@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказ товара</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <style>
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgb(232, 223, 223); 
+            background-color: rgba(220, 213, 213, 0.4);
+            padding-top: 60px; 
+        }
+
+        .modal-content {
+            background-color: #ede9e9;
+            margin: 5% auto; 
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; 
+        }
+
+        .close {
+            color: #0a0a0a;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            
+        }
+
+        .highlight {
+            background-color: #b7c9e4;
+            color: rgb(6, 6, 6);
+            padding: 5px;
+            border-radius: 4px;
+        }
+    </style>
+    <script>
+        function validateForm(event) {
+            event.preventDefault();
+            const name = document.querySelector('input[placeholder="Имя"]').value;
+            const surname = document.querySelector('input[placeholder="Фамилия"]').value;
+            const product = document.querySelector('input[placeholder="Курс"]').value;
+            const email = document.querySelector('input[placeholder="email"]').value;
+
+            if (!name || !surname || !product || !email) {
+                alert('Пожалуйста, заполните все поля!');
+            } else {
+                alert('Ваш заказ успешно оформлен!');
+            }
+        }
+
+        function showModal(description, image) {
+            const modal = document.getElementById("myModal");
+            const modalImage = document.getElementById("modalImage");
+            const modalDescription = document.getElementById("modalDescription");
+
+            modalImage.src = image;
+            modalDescription.innerText = description;
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("myModal");
+            modal.style.display = "none";
+        }
+    </script>
+</head>
+<body>
+    <h1>Каталог курсов</h1>
+    
+    <img src="C:/Users/79968/Desktop/школа/webпрог/course4.jpg" alt="Изображение курсов"  width=" 500" height=" 300" style="margin-left: 500px;"/>
+
+    <table border="2">
+        <thead>
+            <tr>
+                <th>Наименование</th>
+                <th>Описание</th>
+                <th>Цена</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="highlight" onclick="showModal('Этот курс предназначен для бухгалтеров, главных бухгалтеров и для всех, кто интересуется бухучетом. Курс позволит изучить бухучет с нуля, а также систематизировать знания и выйти на новый уровень понимания.', 'C:/Users/79968/Desktop/школа/webпрог/course1.jpg')">Основы бухгалтерского учета и налогообложения</td>
+                <td>Этот курс предназначен для бухгалтеров, главных бухгалтеров и для всех, кто интересуется бухучетом.</td>
+                <td>8000 руб</td>
+            </tr>
+            <tr>
+                <td class="highlight" onclick="showModal('Прокачиваемся в построении моделей машинного обучения с максимальной точностью. Минимум теории, максимум практики для победы в чемпионатах.', 'C:/Users/79968/Desktop/школа/webпрог/course2.jpg')">Введение в соревновательный Data Science</td>
+                <td>Прокачиваемся в построении моделей машинного обучения с максимальной точностью.</td>
+                <td>9450 руб</td>
+            </tr>
+            <tr>
+                <td class="highlight" onclick="showModal('Курс-помощник в подготовке к ЕГЭ по русскому языку. Позволяет детально разобрать задания формата ЕГЭ.', 'C:/Users/79968/Desktop/школа/webпрог/course3.jpg')">СОТОЧКА ПО РУССКОМУ: помощник в подготовке к ЕГЭ 2025</td>
+                <td>Курс-помощник в подготовке к ЕГЭ по русскому языку.</td>
+                <td>3000 руб</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h1>Оформление покупки</h1>
+    <form onsubmit="validateForm(event)">
+        <input type="text" placeholder="Имя" required/>
+        <input type="text" placeholder="Фамилия" required/>
+        <input type="text" placeholder="Отчество"/>
+        <input type="text" placeholder="Курс" required/>
+        <input type="email" placeholder="Email" required/>
+        <input type="submit" value="Отправить"/>
+    </form>
+
+    <!-- Модальное окно -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img id="modalImage" src="" alt="Картинка курса">
+            <p id="modalDescription"></p>
+        </div>
+    </div>
+</body>
+</html>

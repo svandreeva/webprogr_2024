@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курсы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Каталог курсов</h1>
+    </header>
+    
+    <main>
+        <section class="courses">
+            
+            <div class="course">
+                <div class="course-info" onclick="toggleDetails('course1')">
+                    <img src="C:/Users/79968/Desktop/школа/webпрог/course3.jpg" alt="Курс 1">
+                    <h3>СОТОЧКА ПО РУССКОМУ: помощник в подготовке к ЕГЭ 2025</h3>
+                    <p>Курс-помощник в подготовке к ЕГЭ по русскому языку. Позволяет детально разобрать задания формата ЕГЭ.</p>
+                    <p class="price">Стоимость: 5000 руб.</p>
+                    <p class="duration">Время прохождения: 4 недели</p>
+                    <div class="rating">Рейтинг: ⭐⭐⭐☆☆</div>
+                    <div class="details" id="course1">
+                        <p>Нажмите чтобы записаться <button onclick="openOrderForm('Курс 1')">Записаться</button></p>
+                    </div>
+                </div>
+                <div class="reviews">
+                    <h4>Отзывы:</h4>
+                    <p>"Отличный курс, много полезной информации!" - Анна</p>
+                    <p>"Рекомендую всем, кто хочет узнать больше!" - Игорь</p>
+                </div>
+            </div>
+            <div class="course">
+                <div class="course-info" onclick="toggleDetails('course2')">
+                    <img src="C:/Users/79968/Desktop/школа/webпрог/course1.jpg" alt="Курс 2">
+                    <h3>Основы бухгалтерского учета и налогообложения</h3>
+                    <p>Этот курс предназначен для бухгалтеров, главных бухгалтеров и для всех, кто интересуется бухучетом. Курс позволит изучить бухучет с нуля, а также систематизировать знания и выйти на новый уровень понимания</p>
+                    <p class="price">Стоимость: 6000 руб.</p>
+                    <p class="duration">Время прохождения: 5 недель</p>
+                    <div class="rating">Рейтинг: ⭐⭐⭐⭐⭐</div>
+                    <div class="details" id="course2">
+                        <p>Нажмите чтобы записаться <button onclick="openOrderForm('Курс 2')">Записаться</button></p>
+                    </div>
+                </div>
+                <div class="reviews">
+                    <h4>Отзывы:</h4>
+                    <p>"Очень познавательный курс, много практики!" - Ольга</p>
+                </div>
+            </div>
+            <div class="course">
+                <div class="course-info" onclick="toggleDetails('course3')">
+                    <img src="C:/Users/79968/Desktop/школа/webпрог/course2.jpg" alt="Введение в соревновательный Data Science">
+                    <h3>Введение в соревновательный Data Science</h3>
+                    <p>Прокачиваемся в построении моделей машинного обучения с максимальной точностью. Минимум теории, максимум практики для победы в чемпионатах</p>
+                    <p class="price">Стоимость: 5500 руб.</p>
+                    <p class="duration">Время прохождения: 5 недель</p>
+                    <div class="rating">Рейтинг: ⭐⭐⭐⭐☆</div>
+                    <div class="details" id="course3">
+                        <p>Нажмите чтобы записаться <button onclick="openOrderForm('Курс 3')">Записаться</button></p>
+                    </div>
+                </div>
+                <div class="reviews">
+                    <h4>Отзывы:</h4>
+                    <p>"Прекрасный курс, очень интересный материал!" - Максим</p>
+                </div>
+            </div>
+            <div class="course">
+                <div class="course-info" onclick="toggleDetails('course4')">
+                    <img src="course4.jpg" alt="Курс 4">
+                    <h3>Курс 4</h3>
+                    <p>Краткое описание курса 4.</p>
+                    <p class="price">Стоимость: 6500 руб.</p>
+                    <p class="duration">Время прохождения: 6 недель</p>
+                    <div class="rating">Рейтинг: ⭐⭐⭐⭐⭐</div>
+                    <div class="details" id="course4">
+                        <p>Нажмите чтобы записаться <button onclick="openOrderForm('Курс 4')">Записаться</button></p>
+                    </div>
+                </div>
+                <div class="reviews">
+                    <h4>Отзывы:</h4>
+                    <p>"Я многому научился, рекомендую!" - Дмитрий</p>
+                </div>
+            </div>
+            <div class="course">
+                <div class="course-info" onclick="toggleDetails('course5')">
+                    <img src="course5.jpg" alt="Курс 5">
+                    <h3>Курс 5</h3>
+                    <p>Краткое описание курса 5.</p>
+                    <p class="price">Стоимость: 7000 руб.</p>
+                    <p class="duration">Время прохождения: 4 недели</p>
+                    <div class="rating">Рейтинг: ⭐⭐⭐⭐☆</div>
+                    <div class="details" id="course5">
+                        <p>Нажмите чтобы записаться <button onclick="openOrderForm('Курс 5')">Записаться</button></p>
+                    </div>
+                </div>
+                <div class="reviews">
+                    <h4>Отзывы:</h4>
+                    <p>"Отличный курс, рекомендую!" - Светлана</p>
+                </div>
+            </div>
+            <div class="course">
+                <div class="course-info" onclick="toggleDetails('course6')">
+                    <img src="course6.jpg" alt="Курс 6">
+                    <h3>Курс 6</h3>
+                    <p>Краткое описание курса 6.</p>
+                    <p class="price">Стоимость: 4800 руб.</p>
+                    <p class="duration">Время прохождения: 3 недели</p>
+                    <div class="rating">Рейтинг: ⭐⭐⭐⭐⭐</div>
+                    <div class="details" id="course6">
+                        <p>Нажмите чтобы записаться <button onclick="openOrderForm('Курс 6')">Записаться</button></p>
+                    </div>
+                </div>
+                <div class="reviews">
+                    <h4>Отзывы:</h4>
+                    <p>"Прекрасный курс, очень полезный!" - Андрей</p>
+                </div>
+            </div>
+            <div class="course">
+                <div class="course-info" onclick="toggleDetails('course7')">
+                    <img src="course7.jpg" alt="Курс 7">
+                    <h3>Курс 7</h3>
+                    <p>Краткое описание курса 7.</p>
+                    <p class="price">Стоимость: 5300 руб.</p>
+                    <p class="duration">Время прохождения: 4 недели</p>
+                    <div class="rating">Рейтинг: ⭐⭐⭐⭐☆</div>
+                    <div class="details" id="course7">
+                        <p>Нажмите чтобы записаться <button onclick="openOrderForm('Курс 7')">Записаться</button></p>
+                    </div>
+                </div>
+                <div class="reviews">
+                    <h4>Отзывы:</h4>
+                    <p>"Очень интересный курс, рекомендую!" - Катя</p>
+                </div>
+            </div>
+            
+        </section>
+
+        <div id="orderForm" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeOrderForm()">&times;</span>
+                <h2>Форма записи</h2>
+                <form id="form">
+                    <label for="name">ФИО:</label>
+                    <input type="text" id="name" required>
+                    <label for="course">Курс:</label>
+                    <input type="text" id="course" required readonly>
+                    <label for="phone">Телефон:</label>
+                    <input type="tel" id="phone" required>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+                    <button type="submit">Оплатить</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2024 Курсы. Все права защищены.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа № 3</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Лабораторная работа № 3</h1>
+    <h3>Андреева С.В. НПИбд-01-23, 1132236131</h3>
+    
+    
+    <form>
+        <p><strong>Задание 1</strong></p>
+        <!-- Однострочное текстовое поле -->
+        <label for="text-input">Однострочное текстовое поле:</label>
+        <input type="text" id="text-input" name="text-input" required>
+
+        <!-- Поле ввода пароля -->
+        <label for="password-input">Пароль:</label>
+        <input type="password" id="password-input" name="password-input" required>
+
+        <!-- Многострочное текстовое поле -->
+        <label for="textarea-input">Многострочное текстовое поле:</label>
+        <textarea id="textarea-input" name="textarea-input" rows="4" cols="50" required></textarea>
+
+        <!-- Независимые переключатели -->
+        <label>Независимые переключатели:</label>
+        <div>
+            <label>
+                <input type="checkbox" id="checkbox1" name="checkbox1" value="1">
+                1
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="checkbox" id="checkbox2" name="checkbox2" value="2">
+                2
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="checkbox" id="checkbox3" name="checkbox3" value="3">
+                3
+            </label>
+        </div>
+
+        <!-- Зависимые переключатели -->
+        <label>Зависимые переключатели:</label>
+        <div>
+            <label>
+                <input type="radio" id="radio1" name="radio" value="first" required>
+                Первый
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="radio" id="radio2" name="radio" value="second">
+                Второй
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="radio" id="radio3" name="radio" value="third">
+                Третий
+            </label>
+        </div>
+
+        <!-- Выбор из списка -->
+        <label for="select-choice">Выбор из списка:</label>
+        <select id="select-choice" name="select-choice">
+            <option value="first">Первый</option>
+            <option value="second">Второй</option>
+            <option value="third">Третий</option>
+        </select>
+        
+        <p><strong>Задание 2</strong></p>
+        <!-- Выбор транспорта -->
+        <label>Выберите транспорт:</label>
+        <div>
+            <label>
+                <input type="checkbox" id="transport-plane" name="transport" value="самолет">
+                Самолет
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="checkbox" id="transport-train" name="transport" value="поезд">
+                Поезд
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="checkbox" id="transport-car" name="transport" value="автомобиль">
+                Автомобиль
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="checkbox" id="transport-bus" name="transport" value="автобус">
+                Автобус
+            </label>
+        </div>
+
+        <!-- Пол -->
+        <label>Пол:</label>
+        <div>
+            <label>
+                <input type="radio" id="male" name="gender" value="мужчина">
+                М
+            </label>
+            <label>
+                <input type="radio" id="female" name="gender" value="женщина">
+                Ж
+            </label>
+        </div>
+
+        <!-- Коротко о себе -->
+        <label>Коротко о себе:</label>
+        <div>
+            <label>
+                <input type="checkbox" id="young-man" name="young-man" value="молодой человек">
+                Молодой человек
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="checkbox" id="girl" name="girl" value="девушка">
+                Девушка
+            </label>
+        </div>
+        <textarea id="about" name="about" rows="4" cols="50" placeholder="Напишите о себе..."></textarea>
+
+        <!-- Семейное положение и Социальный статус -->
+        <label for="marital-status">Семейное положение:</label>
+        <textarea id="marital-status" name="marital-status" rows="2" cols="50" placeholder="Введите ваше семейное положение..."></textarea>
+
+        <label for="social-status">Социальный статус:</label>
+        <textarea id="social-status" name="social-status" rows="2" cols="50" placeholder="Введите ваш социальный статус..."></textarea>
+
+        <!-- Ваше имя -->
+        <label for="name">Ваше имя:</label>
+        <input type="text" id="name" name="name" required>
+
+        <!-- Пол (зависимые переключатели) -->
+        <label>Пол:</label>
+        <div>
+            <label>
+                <input type="radio" id="male2" name="gender2" value="мужской">
+                Мужской
+            </label>
+            <label>
+                <input type="radio" id="female2" name="gender2" value="женский">
+                Женский
+            </label>
+        </div>
+
+        <!-- Дети -->
+        <label for="children">Дети:</label>
+        <input type="text" id="children" name="children" placeholder="Введите информацию о детях...">
+
+        <!-- Страна -->
+        <label>Страна:</label>
+        <div>
+            <label>
+                <input type="radio" id="russia" name="country" value="россия">
+                Россия
+            </label>
+            <label>
+                <input type="radio" id="ukraine" name="country" value="украина">
+                Украина
+            </label>
+            <label>
+                <input type="radio" id="kazakhstan" name="country" value="казахстан">
+                Казахстан
+            </label>
+            <label>
+                <input type="radio" id="other" name="country" value="другая">
+                Другая
+            </label>
+            <input type="text" id="other-country" name="other-country" placeholder="Введите название другой страны...">
+        </div>
+
+        <!-- Кнопки отправки и сброса -->
+        <button type="submit">SUBMIT</button>
+        <button type="reset" class="reset">RESET</button>
+        
+        <p>Для подтверждения ввода нажмите на кнопку SUBMIT. Для сброса введенных данных нажмите на кнопку RESET.</p>
+
+        <p><strong>Задание 3</strong></p>
+        <p>Применила CSS стили для оформления формы и элементов, включая шрифты, цвета фона, границы и эффекты для кнопок.</p>
+    </form>
+</body>
+</html>
